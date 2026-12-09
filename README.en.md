@@ -76,4 +76,10 @@ The standby screen shows the clock, date and weather. Swipe down for Wi-Fi, volu
 
 The public 5.1.53 build removes the hard-coded legacy gateway and default city. The archive contains the updated programs, USB tools, and checksums. Rollback files, API keys, proxy nodes, Wi‑Fi settings, ADB credentials, personal recordings, conversation history, and SD card themes stay local. For a cloud conversation, the X1 sends that turn’s audio to the selected answer service and sends the text to be spoken to the selected voice service.
 
-This build uses prompts regenerated with eSpeak NG for local speech and original characters for the clock animations. Online playback still uses the selected Gemini or Qwen voice. [eSpeak NG](https://github.com/espeak-ng/espeak-ng)
+The clock animations use original characters.
+
+## Tone and audio cues
+
+Light questions often get a short, dry aside after the answer. Alarms, device confirmations and serious questions get a straight response.
+
+The device can play cloud-generated clips from local storage for wake, the record button, connection errors and other common notices. Clips follow the selected playback voice. Alarm music and the spoken cue are separate. A fresh install uses a soft chime. The README in the USB archive explains how to add your own clips and restart once to load them.
