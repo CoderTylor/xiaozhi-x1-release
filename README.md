@@ -1,34 +1,79 @@
-# 小王 X1 · Gemini 直连版
+# 小王 X1 · Gemini / 千问直连
 
-**5.1.44 · 2026 年 12 月 7 日 · GS705B / Demo_7051H**
+[English](README.en.md) · [5.1.53 发布页](https://github.com/CoderTylor/xiaozhi-x1-release/releases/tag/v5.1.53)
 
-小王在 X1 上运行桌面、唤醒、闹钟和计时工具。连上能访问 Gemini API 的 Wi‑Fi，填入自己的 Gemini Key，就能在设备上进行语音对话。日常使用只需要 X1、Wi‑Fi 和 Gemini API。
+**5.1.53 · 小智 X1（GS705B / Demo_7051H） · 适用于已适配的 5.1.52 设备**
 
-[功能、实机截图和使用手册](DIRECT-5.1.44.md) · [5.1.44 发布与下载](https://github.com/CoderTylor/xiaozhi-x1-release/releases/tag/v5.1.44)
+小王直接连接 Gemini 或阿里云千问。回答用哪家、开口用什么声音，可以在设备上分别选。日常只需要 X1、能访问所选 API 的 Wi‑Fi 和自己的密钥。电脑用于 USB 更新，日常无需 Mac 或 VPS 常驻。
 
-![倒计时归零后，原有主题的圆形响铃画面在 X1 上弹出](x1-5144-countdown-ringing.png)
-
-## 这版能做什么
+## 功能
 
 | 功能 | 用法 |
 | --- | --- |
-| 语音对话 | 喊「你好小王」或「小王你好」，听到回应后开始说。中英文问答走 Gemini。 |
-| 设置倒计时 | 说「给我设置一个 20min 后的闹钟」或「设一个二十分钟的倒计时」。设备开始计时后会播报确认。 |
-| 设置定点闹钟 | 说「明天早上七点设个闹钟」。也可以在闹钟页面选择单次、每天或自定义星期。 |
-| 到点提醒与停铃 | 倒计时归零后使用闹钟的主题画面和循环铃声。点「停止铃声」，或者喊任一完整唤醒词。 |
-| 本机工具 | 按主页键打开时钟、秒表、计时器、节拍器、待办清单和单位换算。 |
-| 快捷设置 | 从屏幕顶部下拉，调音量、亮度和 Wi‑Fi，或进入完整设置。 |
+| 问答服务 | 在「设置 → 问答服务」选 Gemini 或千问 Token Plan。支持中英文语音对话。 |
+| 播报音色 | 在「设置 → 播报音色」选 Gemini Sulafat、千问龙安灵心或龙安鲁风。可以用 Gemini 回答、千问朗读，也可以反过来。切换从下一轮生效。 |
+| 语音操作 | 说「你好小王」或「小王你好」，等待提示后再说。试试「明天早上七点设个闹钟」「设一个二十分钟的倒计时」或「把音量调到百分之五十」。执行后会报实际结果。 |
+| 离线工具 | 可以手动设置单次或重复闹钟、计时器和节拍器，也可以打开秒表、待办清单和单位换算。闹钟和倒计时在本机响铃，可点屏幕停铃。 |
 
-## 第一次用
+待机页可显示时钟、日期和天气。顶部下拉可以调 Wi‑Fi、音量和亮度。主页键打开本机工具。「小王」设置提供性格和本地对话记忆选项。
 
-1. 在小王上连 Wi‑Fi。下拉打开「设置」，往下找到 **Gemini**。
-2. 在 **Key 1** 点「设置」，输入自己的 [Gemini API Key](https://aistudio.google.com/apikey)，保存后确认该槽显示「当前使用」。也可以使用其他 Key 槽。
-3. 回到时钟，说「你好小王」。想试响铃，可以在计时器里设 15 秒，开始后回到时钟等它响。
+已有兼容 SD 卡主题库时，闹钟和倒计时可以继续使用原有铃声和画面。没有外部主题时，设备使用本机默认提示。
 
-这版的 Key 保存在设备内存，正常重启后需要重新输入。Wi‑Fi 能访问 Gemini API 时即可对话。触屏闹钟、计时器和本地停铃可以离线使用。
+| 问答服务 | 播报音色 |
+| --- | --- |
+| ![千问 Token Plan 是当前问答服务](x1-5153-answer-service.png) | ![当前播报音色为龙安灵心，另外可选 Gemini Sulafat 和龙安鲁风](x1-5153-spoken-voice.png) |
 
-## 安装和回退
+## 第一次使用
 
-发布页提供脱敏参考包和 SHA‑256 校验。刷机使用单独保存在本机的完整 USB 恢复包。这个版本是指定底包上的应用层更新，支持的起点和回退顺序见[安装手册](DIRECT-5.1.44.md#安装与回退)。
+1. 在设备上连接 Wi‑Fi。从屏幕顶部下拉，进入「设置 → 问答服务」。
+2. **Gemini**。点 Gemini 行的「密钥管理」，在三个槽位中选一个，点「设置」填入自己的密钥。保存后点该行，确认显示「当前使用」。[获取 Gemini API Key](https://aistudio.google.com/apikey)
+3. **千问**。点「设置密钥」，输入自己的 Token Plan 密钥。它以 `sk-sp-` 开头，千问问答与两款千问音色共用一把。只用千问朗读时，也可以在「播报音色」里点「千问密钥」。[阿里云 Token Plan 说明](https://help.aliyun.com/zh/model-studio/token-plan-speech-synthesis)
+4. 分别选择问答服务和播报音色，回到时钟页试一句。选择跨服务组合时，两家都要先填密钥。密钥和选项保存在设备内部，重启后继续使用。
 
-历史双端版本见 [v2026.12.04](https://github.com/CoderTylor/xiaozhi-x1-release/releases/tag/v2026.12.04)。
+如果时钟还没显示天气，在「设置 → 城市与时间」选一个默认城市。
+
+## USB 更新和回退
+
+从发布页下载 `xiaowang-x1-5.1.53-usb.tar.gz` 和 `CHECKSUMS.sha256`。这是应用层更新包，适用于通过配对校验的 **5.1.52 语音程序和启动器**。原厂机和其他底包需要先完成对应适配。保留设备原有的机内回退档案。
+
+在 macOS 或 Linux 准备 Python 3、`shasum` 和 [ADB Platform-Tools](https://developer.android.com/tools/releases/platform-tools)。用 USB 数据线连接 X1 并保持供电。让它停在时钟页，退出语音对话，结束倒计时和秒表。接下来五分钟内应无闹钟。
+
+先校验下载包。`prepare-recovery.py` 通过 USB 只读备份设备上现有的 5.1.52 语音程序和启动器，并核对指纹。回退文件保存在解包目录。连接多台设备时，在备份和更新命令尾部加 `--serial` 和 `adb devices -l` 显示的 X1 序列号。
+
+```sh
+shasum -a 256 -c CHECKSUMS.sha256
+tar -xzf xiaowang-x1-5.1.53-usb.tar.gz
+cd xiaowang-x1-5.1.53-usb
+shasum -a 256 -c SHA256SUMS
+adb devices -l
+python3 prepare-recovery.py
+shasum -a 256 -c BINARY-SHA256SUMS
+```
+
+先做语音更新，再做界面更新。每步都等设备回到时钟并开机满 150 秒再继续。
+
+```sh
+sh voice/升级.sh check
+sh voice/升级.sh apply
+# 等待设备重启并稳定后继续
+sh launcher/更新界面.sh check
+sh launcher/更新界面.sh apply
+```
+
+回退时先回退界面，再回退语音。两步之间同样等待设备重启、回到时钟并开机满 150 秒。
+
+```sh
+sh launcher/回退界面.sh check
+sh launcher/回退界面.sh apply
+# 等待设备重启并稳定后继续
+sh voice/回退.sh check
+sh voice/回退.sh apply
+```
+
+如果校验报错，先看设备版本、时钟页和 USB 连接。若脚本在重启后报告验证超时，用同一条脚本的 `verify` 核对结果。
+
+## 隐私
+
+公开的 5.1.53 更新移除了硬编码的旧网关和默认城市。包内提供更新程序、USB 工具和校验清单。旧版回退文件、API 密钥、代理节点、Wi‑Fi 配置、ADB 授权、个人录音、会话记录和 SD 卡主题素材保存在本地。云端问答时，X1 将本轮录音发给所选问答服务，并把需要朗读的文本发给所选播报服务。
+
+发布包使用开源的 eSpeak NG 重新生成本地提示语，仍可使用云端 Gemini 或千问朗读整句。桌面巡游使用原创角色。 [eSpeak NG](https://github.com/espeak-ng/espeak-ng)
